@@ -1,0 +1,88 @@
+/* 보카스텝 맛보기 게임 (games.js) */
+.games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.game-card { display: flex; flex-direction: column; align-items: center; gap: 2px; background: #fff; border: 2px solid #E5E7F0; border-radius: 16px; padding: 12px 8px; font: inherit; cursor: pointer; color: #181A26; text-align: center; }
+.game-card:hover { border-color: #5145E6; }
+.game-card:focus-visible { outline: 3px solid #5145E6; outline-offset: 1px; }
+.game-card img { width: 64px; height: 64px; }
+.game-card b { font-size: 16px; }
+.game-card .muted { font-size: 12.5px; line-height: 1.35; }
+.game-kind { font-size: 11.5px; font-weight: 700; color: #F2643D; background: #FFE6DC; border-radius: 99px; padding: 0 8px; }
+.btn.on { outline: 3px solid #5145E6; }
+@media (max-width: 420px) {
+  .games { grid-template-columns: 1fr; }
+  .game-card { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto auto; column-gap: 12px; text-align: left; align-items: center; padding: 10px 12px; }
+  .game-card img { width: 52px; height: 52px; grid-row: 1 / 4; }
+  .game-card .game-kind { justify-self: start; }
+}
+
+/* 공통 */
+.g-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 700; }
+.g-top .grow { flex: 1; }
+.g-hearts { letter-spacing: 1px; font-size: 18px; white-space: nowrap; }
+.g-pill { background: #fff; border-radius: 99px; padding: 3px 12px; font-size: 14px; box-shadow: 0 1px 3px rgba(24,26,38,.08); white-space: nowrap; }
+.choices.two { grid-template-columns: 1fr 1fr; }
+@media (max-width: 420px) { .choices.two { grid-template-columns: 1fr; } }
+@keyframes g-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+@keyframes g-pop { 0% { opacity: 0; transform: translate(-50%, 6px) scale(.8); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.08); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -34px) scale(1); } }
+.shake { animation: g-shake .45s; }
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+
+/* 단어 던전 */
+.dg-floors { display: flex; gap: 6px; }
+.dg-floors span { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; background: #E5E7F0; color: #5E6378; }
+.dg-floors span.done { background: #DDF5EA; color: #16A36A; }
+.dg-floors span.now { background: #5145E6; color: #fff; }
+.dg-scene { position: relative; height: 230px; border-radius: 20px; overflow: hidden; margin-bottom: 10px;
+  background:
+    radial-gradient(circle at 6% 60%, #3f9a4a 0 40px, transparent 41px),
+    radial-gradient(circle at 19% 53%, #4cae55 0 50px, transparent 51px),
+    radial-gradient(circle at 34% 60%, #5bbd5f 0 30px, transparent 31px),
+    radial-gradient(circle at 78% 57%, #4cae55 0 36px, transparent 37px),
+    radial-gradient(circle at 92% 52%, #3f9a4a 0 52px, transparent 53px),
+    radial-gradient(circle at 80% 14%, #fff6c4 0 22px, transparent 23px),
+    linear-gradient(#a9dcff 0%, #e4f5ff 58%, #7cc56b 58%, #5aa64c 100%); }
+.dg-scene.boss { background:
+    radial-gradient(circle at 10% 58%, #2e6b3a 0 44px, transparent 45px),
+    radial-gradient(circle at 90% 55%, #2e6b3a 0 50px, transparent 51px),
+    linear-gradient(#5d6fa8 0%, #b9a7d9 58%, #5f9a52 58%, #44803b 100%); }
+.dg-hero { position: absolute; left: 7%; bottom: 10px; width: 112px; }
+.dg-hero .pop { top: -8px; }
+.dg-hero img { width: 100%; display: block; }
+.dg-foe { position: absolute; right: 7%; bottom: 14px; width: 130px; text-align: center; transition: opacity .4s, transform .4s; }
+.dg-foe img { width: 118px; height: 118px; display: block; margin: 0 auto; }
+.dg-foe.big { width: 160px; }
+.dg-foe.big img { width: 150px; height: 150px; }
+.dg-foe.gone { opacity: 0; transform: translateY(16px) scale(.6); }
+.dg-foe.hit img { filter: brightness(1.8) saturate(.3); }
+.dg-name { display: inline-block; background: rgba(255,255,255,.88); border-radius: 99px; padding: 1px 10px; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.dg-hp { height: 8px; background: rgba(0,0,0,.18); border-radius: 99px; overflow: hidden; margin: 0 10px 4px; }
+.dg-hp > div { height: 100%; background: #E5484D; border-radius: 99px; transition: width .3s; }
+.dg-status { position: absolute; left: 10px; top: 10px; background: rgba(255,255,255,.9); border-radius: 12px; padding: 4px 10px; font-weight: 700; font-size: 14px; }
+.dg-queue { position: absolute; right: 10px; top: 10px; display: flex; gap: 4px; }
+.dg-queue img { width: 28px; height: 28px; background: rgba(255,255,255,.75); border-radius: 8px; padding: 2px; }
+.dg-queue img.down { opacity: .3; }
+.pop { position: absolute; left: 50%; top: 30%; font-weight: 800; font-size: 22px; pointer-events: none; animation: g-pop .9s forwards; text-shadow: 0 2px 0 #fff, 0 0 6px #fff; white-space: nowrap; }
+.pop.good { color: #E5484D; }
+.pop.crit { color: #F2643D; font-size: 26px; }
+.pop.bad { color: #5145E6; }
+.dg-log { min-height: 24px; font-weight: 600; color: #5E6378; margin-bottom: 6px; }
+
+/* 짝맞추기 */
+.mt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mt-col { display: grid; gap: 10px; align-content: start; }
+.mt-tile { min-height: 56px; background: #fff; border: 2px solid #E5E7F0; border-bottom-width: 5px; border-radius: 14px; padding: 8px 10px; font: inherit; font-size: 17px; font-weight: 700; color: #181A26; cursor: pointer; transition: transform .12s; }
+.mt-tile:hover:not(:disabled) { border-color: #A9A2FF; }
+.mt-tile:focus-visible { outline: 3px solid #5145E6; outline-offset: 1px; }
+.mt-tile.ko { font-weight: 600; font-size: 16px; }
+.mt-tile.sel { border-color: #5145E6; transform: translateY(-3px); box-shadow: 0 4px 10px rgba(81,69,230,.18); }
+.mt-tile.bad { border-color: #E5484D; background: #FDE4E4; }
+.mt-tile:disabled { cursor: default; color: #fff; border-color: transparent; }
+.mt-tile.c0 { background: #4D96FF; } .mt-tile.c1 { background: #FFA41B; } .mt-tile.c2 { background: #38B36B; }
+.mt-tile.c3 { background: #FF5C8A; } .mt-tile.c4 { background: #8E6BFF; } .mt-tile.c5 { background: #2EC4B6; }
+
+/* 단어 탑 쌓기 */
+.tw-card { background: #fff; border-radius: 16px; padding: 10px 14px; box-shadow: 0 1px 3px rgba(24,26,38,.08); margin-bottom: 10px; text-align: center; }
+.tw-card .label { font-size: 13px; font-weight: 700; color: #F2643D; }
+.tw-card .mean { font-size: 22px; font-weight: 800; }
+.tw-wrap { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 1px 3px rgba(24,26,38,.08); }
+.tw-wrap canvas { display: block; width: 100%; touch-action: manipulation; cursor: pointer; }

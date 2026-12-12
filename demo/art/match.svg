@@ -1,0 +1,9 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="14" y="26" width="52" height="68" rx="12" fill="#4D96FF" transform="rotate(-10 40 60)"/>
+<rect x="14" y="26" width="52" height="60" rx="12" fill="#6FAAFF" transform="rotate(-10 40 60)"/>
+<text x="38" y="68" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-10 40 60)">A</text>
+<rect x="54" y="26" width="52" height="68" rx="12" fill="#FF7A45" transform="rotate(10 80 60)"/>
+<rect x="54" y="26" width="52" height="60" rx="12" fill="#FF9A6B" transform="rotate(10 80 60)"/>
+<text x="80" y="68" font-family="'Malgun Gothic', sans-serif" font-size="28" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(10 80 60)">가</text>
+<path d="M50 100C56 106 64 106 70 100" stroke="#5145E6" stroke-width="5" stroke-linecap="round"/>
+</svg>
