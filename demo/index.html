@@ -22,6 +22,8 @@
   header { display: flex; align-items: center; gap: 8px; padding: 4px 0 12px; }
   header button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; color: var(--primary); border-radius: 10px; padding: 4px 6px 4px 2px; }
   header button:focus-visible { outline: 3px solid var(--primary); }
+  /* 휴대폰 브라우저의 다크 모드가 그림 색을 뒤집지 않게. 인물 그림은 SVG 로 두면 그래도 뒤집혀서 WebP 를 쓴다 */
+  img { color-scheme: only light; }
   header img { width: 36px; height: 36px; }
   header .tag { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 99px; }
   header .step { margin-left: auto; font-size: 14px; color: var(--muted); font-weight: 600; }
@@ -92,7 +94,7 @@
 <body>
 <div class="wrap">
   <header>
-    <button type="button" id="home" aria-label="맛보기 처음으로"><img src="paf.svg" alt="">보카스텝</button>
+    <button type="button" id="home" aria-label="맛보기 처음으로"><img src="paf.webp" alt="">보카스텝</button>
     <span class="tag">웹 맛보기</span>
     <span class="step" id="step"></span>
   </header>

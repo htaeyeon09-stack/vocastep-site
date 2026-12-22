@@ -39,16 +39,16 @@
   //    맞히면 공격(세 번 연속마다 치명타 2), 틀리면 몬스터 공격력만큼 하트를 잃는다.
   // =====================================================================
   var FOREST = [
-    { art: 'art/rat.svg', name: '쥐' },
-    { art: 'art/snake.svg', name: '뱀' },
-    { art: 'art/boar.svg', name: '멧돼지' }
+    { art: 'art/rat.webp', name: '쥐' },
+    { art: 'art/snake.webp', name: '뱀' },
+    { art: 'art/boar.webp', name: '멧돼지' }
   ];
-  var BOSS = { art: 'art/boss_goblin.svg', name: '도깨비 대장' };
+  var BOSS = { art: 'art/boss_goblin.webp', name: '도깨비 대장' };
   var HERO_HP = 6;
   var LAST_FLOOR = 5;
 
   var dungeonGame = {
-    id: 'dungeon', kind: '게임', title: '단어 던전', icon: 'art/boss_goblin.svg',
+    id: 'dungeon', kind: '게임', title: '단어 던전', icon: 'art/boss_goblin.webp',
     desc: '숲 1~5층, 문제를 맞혀 몬스터를 무찔러요',
     start: function (kit, grade) { dungeonRun(kit, grade, 1, []); }
   };
@@ -77,7 +77,7 @@
     for (var f = 1; f <= LAST_FLOOR; f++) floorsEl.appendChild(h('span', { class: f < floor ? 'done' : f === floor ? 'now' : '', text: f === LAST_FLOOR ? '👹' : String(f) }));
     var heartsEl = h('div', { class: 'dg-status' });
     var queueEl = h('div', { class: 'dg-queue' }, foes.map(function (m) { return h('img', { src: m.art, alt: '' }); }));
-    var heroEl = h('div', { class: 'dg-hero' }, h('img', { src: 'art/dodo.svg', alt: '도도' }));
+    var heroEl = h('div', { class: 'dg-hero' }, h('img', { src: 'art/dodo.webp', alt: '도도' }));
     var foeImg = h('img', { alt: '' });
     var foeName = h('span', { class: 'dg-name' });
     var foeHp = h('div');
@@ -163,7 +163,7 @@
     function cleared() {
       if (floor === LAST_FLOOR) {
         kit.gameOver(dungeonGame, {
-          art: 'art/dodo.svg', score: '숲 정복!', missed: missed,
+          art: 'art/dodo.webp', score: '숲 정복!', missed: missed,
           msg: '도깨비 대장을 물리치고 숲을 지켰어요! 동굴·사막·설원·화산·유령성은 앱에서 이어져요.',
           retryLabel: '처음부터', appTitle: '앱의 던전은 여섯 지역, 끝없는 층이 있어요'
         });
@@ -172,7 +172,7 @@
       kit.setKeys(null);
       kit.show([
         h('div', { class: 'hero' },
-          h('img', { src: 'art/dodo.svg', alt: '도도' }),
+          h('img', { src: 'art/dodo.webp', alt: '도도' }),
           h('div', { class: 'bubble' },
             h('h1', { text: floor + '층 클리어!' }),
             h('p', { class: 'muted', text: floor + 1 === LAST_FLOOR ? '다음은 보스 도깨비 대장이에요. 하트가 다시 꽉 차요.' : '다음 층은 몬스터가 조금 더 튼튼해요. 하트가 다시 꽉 차요.' }))),
@@ -184,7 +184,7 @@
 
     function lost() {
       kit.gameOver(dungeonGame, {
-        art: 'art/dodo.svg', score: floor + '층', missed: missed,
+        art: 'art/dodo.webp', score: floor + '층', missed: missed,
         msg: '하트를 다 잃었어요. 틀린 단어를 보고 다시 도전해요!',
         retryLabel: floor + '층 다시 도전', retry: function () { dungeonRun(kit, grade, floor, []); }
       });
@@ -204,7 +204,7 @@
   // 2) 짝맞추기: 영어 단어와 뜻의 짝을 찾는다. 6쌍씩 두 판, 걸린 시간과 실수를 센다.
   // =====================================================================
   var matchGame = {
-    id: 'match', kind: '미니게임', title: '짝맞추기', icon: 'art/match.svg',
+    id: 'match', kind: '미니게임', title: '짝맞추기', icon: 'art/match.webp',
     desc: '영어 단어와 뜻의 짝을 빨리 찾아요',
     start: function (kit, grade) { matchRun(kit, grade); }
   };
@@ -292,7 +292,7 @@
     function finish() {
       clearInterval(timer);
       kit.gameOver(matchGame, {
-        art: 'art/match.svg', score: seconds + '초', missed: missed,
+        art: 'art/match.webp', score: seconds + '초', missed: missed,
         msg: mistakes === 0 ? '실수 없이 열두 쌍을 다 찾았어요!' : '열두 쌍을 다 찾았어요. 실수 ' + mistakes + '번!'
       });
     }
@@ -312,7 +312,7 @@
   //    틀린 단어는 부서지고, 너무 비껴 떨어뜨리면 미끄러져 떨어진다 (둘 다 하트 하나).
   // =====================================================================
   var towerGame = {
-    id: 'tower', kind: '미니게임', title: '단어 탑 쌓기', icon: 'art/tower.svg',
+    id: 'tower', kind: '미니게임', title: '단어 탑 쌓기', icon: 'art/tower.webp',
     desc: '뜻에 맞는 단어 블록을 높이 쌓아요',
     start: function (kit, grade) { towerRun(kit, grade); }
   };
@@ -437,7 +437,7 @@
       cancelAnimationFrame(raf);
       var n = floors.length;
       kit.gameOver(towerGame, {
-        art: 'art/tower.svg', score: n + '층 · ' + score + '점', missed: missed,
+        art: 'art/tower.webp', score: n + '층 · ' + score + '점', missed: missed,
         msg: n === rounds.length ? '열 층을 하나도 놓치지 않고 쌓았어요!' : hearts <= 0 ? '하트를 다 썼어요. ' + n + '층까지 쌓았어요!' : n + '층을 쌓았어요!'
       });
     }

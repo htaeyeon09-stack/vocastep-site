@@ -33,7 +33,7 @@
   var cleanup = null;
   function show(nodes, step, progress) {
     if (cleanup) { var c = cleanup; cleanup = null; c(); }
-    app.replaceChildren.apply(app, nodes);
+    app.replaceChildren.apply(app, nodes.filter(Boolean));
     stepEl.textContent = step || '';
     bar.hidden = progress == null;
     if (progress != null) bar.firstElementChild.style.width = Math.round(progress * 100) + '%';
@@ -99,7 +99,7 @@
     }
     show([
       h('div', { class: 'hero' },
-        h('img', { src: 'paf.svg', alt: '강아지 파프' }),
+        h('img', { src: 'paf.webp', alt: '강아지 파프' }),
         h('div', { class: 'bubble' },
           h('h1', { text: '파프랑 영단어 배워 볼까요?' }),
           h('p', { class: 'muted', text: '학년을 고르면 단어 10개를 배우고 퀴즈 10문제를 풀어요. 게임으로 놀 수도 있어요. 회원 가입 없이 바로 시작해요.' }))),
@@ -166,7 +166,7 @@
     (o.missed || []).forEach(function (w) { if (missed.indexOf(w) < 0) missed.push(w); });
     show([
       h('div', { class: 'hero' },
-        h('img', { src: o.art || 'paf.svg', alt: '' }),
+        h('img', { src: o.art || 'paf.webp', alt: '' }),
         h('div', { class: 'bubble' },
           h('p', { class: 'muted', text: game.title, style: 'margin:0;font-weight:700' }),
           h('p', { class: 'score', text: o.score }),
@@ -338,7 +338,7 @@
       : '괜찮아요. 앱에서는 틀린 단어가 잊을 때쯤 다시 나와서 금방 외워져요.';
     show([
       h('div', { class: 'hero' },
-        h('img', { src: 'paf.svg', alt: '강아지 파프' }),
+        h('img', { src: 'paf.webp', alt: '강아지 파프' }),
         h('div', { class: 'bubble' },
           h('p', { class: 'score', text: state.right + ' / ' + n }),
           h('p', { text: msg, style: 'margin:0' }))),
