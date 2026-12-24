@@ -11,11 +11,21 @@
   ul { padding-left: 1.2em; }
   a { color: #5b3fd6; }
   .btn { display: inline-block; padding: 12px 22px; border-radius: 12px; background: #5b3fd6; color: #fff; text-decoration: none; font-weight: bold; }
+  #invite { border: 2px solid #5b3fd6; border-radius: 16px; padding: 18px; margin: 0 0 24px; text-align: center; }
+  #invite h2 { margin: 0; font-size: 1.25em; }
+  #invite .code { font-size: 2em; font-weight: 800; letter-spacing: 3px; margin: 6px 0; }
+  #invite p { margin: 8px 0; }
   footer { margin-top: 40px; font-size: 0.9em; color: #666; }
 </style>
 </head>
 <body>
 <!-- 이 폴더(docs/site)를 그대로 웹에 올립니다. [ ] 칸을 채우세요. Play 스토어 등록정보의 '웹사이트'에 이 페이지 주소를 넣습니다. -->
+<div id="invite" hidden>
+  <h2 id="iv-title"></h2>
+  <div class="code" id="iv-code"></div>
+  <p><a class="btn" id="iv-open" href="#">보카스텝에서 열기</a></p>
+  <p class="sub" id="iv-how"></p>
+</div>
 <h1>보카스텝</h1>
 <p class="sub">초1부터 고3까지, 학년별 영단어 5,600개</p>
 <ul>
@@ -30,5 +40,28 @@
 <footer>
   <a href="privacy.html">개인정보처리방침</a> · 문의: <a href="mailto:htaeyeon09@gmail.com">htaeyeon09@gmail.com</a>
 </footer>
+<script>
+/* 초대 QR·링크 (#class=코드, #link=코드): 코드는 주소의 # 뒤에만 있어 서버로 보내지지 않는다. 앱 쪽: domain/LinkCode.kt, ui/InviteUi.kt */
+(function () {
+  function show() {
+    var m = /^#(class|link)=([2-9A-HJKMNP-Z]{8})$/i.exec(location.hash);
+    var box = document.getElementById('invite');
+    if (!m) { box.hidden = true; return; }
+    var kind = m[1].toLowerCase(), code = m[2].toUpperCase(), cls = kind === 'class';
+    document.getElementById('iv-title').textContent = cls ? '보카스텝 학급 초대' : '아이 폰과 연결하기';
+    document.getElementById('iv-code').textContent = code.slice(0, 4) + '-' + code.slice(4);
+    document.getElementById('iv-how').textContent = cls
+      ? "앱이 없으면 아래에서 먼저 받아 주세요. 앱의 설정 > 내 정보 > 연결·계정 > '학급 들어가기'에 코드를 넣어도 돼요."
+      : "앱이 없으면 아래에서 먼저 받아 주세요. 앱에서 '관리자예요' > '아이와 연결하기'에 코드를 넣어도 돼요. 코드는 10분 동안만 쓸 수 있어요.";
+    var play = 'https://play.google.com/store/apps/details?id=com.vocastep.words';
+    document.getElementById('iv-open').href = /android/i.test(navigator.userAgent)
+      ? 'intent://invite?' + kind + '=' + code + '#Intent;scheme=vocastep;package=com.vocastep.words;S.browser_fallback_url=' + encodeURIComponent(play) + ';end'
+      : play;
+    box.hidden = false;
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
 </body>
 </html>

@@ -73,7 +73,21 @@
     return ['일', '월', '화', '수', '목', '금', '토'][d.getUTCDay()];
   }
 
+  function clock(m) {
+    var h = Math.floor(m / 60);
+    return (h < 12 ? '오전 ' : '오후 ') + (h % 12 || 12) + ':' + ('0' + m % 60).slice(-2);
+  }
+  function span(m) { return m < 60 ? m + '분' : Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + m % 60 + '분' : ''); }
+
   function draw(r) {
+    // 날마다 [며칠째, 처음 시작한 분, 모두 몇 분, 몇 번] (예전 앱이 만든 링크에는 없다)
+    var tm = {}, mins = 0;
+    (r.tm || []).forEach(function (t) { tm[t[0]] = t; mins += t[2]; });
+    var days = r.d.map(function (v, i) {
+      var t = tm[i];
+      return '<tr><td>' + (v > 0 ? '✅ ' : '▫️ ') + day(r.f, i) + '</td><td' + (v > 0 ? '' : ' class="muted"') + '>' +
+        (t ? clock(t[1]) + (t[3] > 1 ? ' 외 ' + (t[3] - 1) + '번' : '') : v > 0 ? '공부했어요' : '-') + '</td><td class="r"><b>' + (t ? span(t[2]) : '') + '</b></td></tr>';
+    }).join('');
     var max = Math.max.apply(null, r.d.concat([1]));
     var bars = r.d.map(function (v, i) {
       var h = v > 0 ? Math.max(8, Math.round(v * 100 / max)) : 3;
@@ -82,14 +96,26 @@
     var html = '';
     html += '<h1>📘 ' + esc(r.n) + '의 주간 리포트</h1>';
     html += '<div class="muted">' + esc(r.g) + ' · ' + esc(r.p) + '</div>';
+    html += '<div class="card"><h2>7일 중 ' + r.sd + '일 공부했어요</h2>' + (mins ? '<p class="muted" style="margin:0 0 6px">모두 ' + span(mins) + '</p>' : '') + '<table>' + days + '</table></div>';
     html += '<div class="card"><div class="stats">' +
-      '<div class="stat"><b>' + r.sd + '/7</b><span>공부한 날</span></div>' +
       '<div class="stat"><b>' + r.nw + '</b><span>새 단어</span></div>' +
       '<div class="stat"><b>' + (r.an > 0 ? r.ac + '%' : '-') + '</b><span>정답률</span></div>' +
       '</div>' +
       '<p class="muted" style="margin:10px 0 0">연속 ' + r.st + '일 · 복습 ' + r.rv + '개 · 푼 문제 ' + r.an + '개<br>' +
       '지금까지 배운 단어 ' + r.ts + '개 (완전히 외운 단어 ' + r.ms + '개)' +
       (r.psd || r.pnw ? '<br>지난주: ' + r.psd + '일 · 새 단어 ' + r.pnw + '개' : '') + '</p></div>';
+    // 지금 수준 [레벨, 배운 단어, 모두, 레벨 테스트, 최근 4주 정답률], 지난주 정답률 (예전 앱이 만든 링크에는 없다)
+    if (r.lv && r.lv.length) {
+      var pg = r.lv[2] > 0 ? Math.round(r.lv[1] * 100 / r.lv[2]) : 0, four = r.lv[4];
+      var g = four >= 80 ? '잘해요. 지금처럼 이어 가면 돼요.' : four >= 60 ? '보통이에요. 복습을 꾸준히 하면 더 좋아져요.' : '조금 어려워해요. 새 단어보다 복습을 먼저 하면 좋아요.';
+      html += '<div class="card"><h2>🎯 지금 수준과 정답률</h2><div style="display:flex;justify-content:space-between"><b>' + esc(r.lv[0]) + '</b><b>' + pg + '%</b></div>' +
+        '<div class="meter"><i style="background:var(--main);width:' + pg + '%"></i></div>' +
+        '<p class="muted" style="margin:6px 0 10px">이 레벨 단어 ' + r.lv[2] + '개 중 ' + r.lv[1] + '개를 배웠어요' + (r.lv[3] ? '<br>레벨 테스트: ' + esc(r.lv[3]) : '') + '</p>' +
+        '<div class="stats"><div class="stat"><b>' + (r.an > 0 ? r.ac + '%' : '-') + '</b><span>이번 주</span></div>' +
+        '<div class="stat"><b>' + (r.pac >= 0 ? r.pac + '%' : '-') + '</b><span>지난주</span></div>' +
+        '<div class="stat"><b>' + (four >= 0 ? four + '%' : '-') + '</b><span>최근 4주</span></div></div>' +
+        (four >= 0 ? '<p style="margin:10px 0 0">' + g + '</p>' : '') + '</div>';
+    }
     html += '<div class="card"><h2>날마다 공부한 양</h2><div class="bars">' + bars + '</div></div>';
     if (r.cm.length) html += '<div class="card"><h2>💬 한마디</h2><ul>' + r.cm.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>';
     if (r.sc.length) html += '<div class="card"><h2>📝 시험 점수</h2><table>' + r.sc.map(function (s) {
